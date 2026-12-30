@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
 import "./salon.css";
+import Booking from "./Booking";
 
 type Props = { params: Promise<{ slug: string }> };
 type Perk = { icon: string; title: string; text: string };
@@ -55,7 +56,7 @@ async function Salon({ params }: Props) {
           <div className="menu">
             <a href="#services">Styles &amp; prices</a>
             <a href="#visit">Find us</a>
-            <a className="book" href={whatsapp}>Book now</a>
+            <a className="book" href="#book">Book now</a>
           </div>
         </nav>
         <h1>{salon.tagline}</h1>
@@ -94,6 +95,7 @@ async function Salon({ params }: Props) {
             ))}
           </div>
         </section>
+        <Booking slug={slug} services={services ?? []} staff={(await db.from("staff").select("id,name").eq("salon_id", salon.id).order("name")).data ?? []} />
       </main>
 
       <footer id="visit">

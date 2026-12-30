@@ -109,4 +109,4 @@ footer .actions .button.outline:hover { background: white; color: var(--plum); }
 .perks li span, .perks li strong { display: block; }
 
 .actions a.button.outline { background: transparent; color: white; border: 2px solid white; }
-.actions a.button.outline:hover { background: white; color: var(--plum); }
+.actions a.button.outline:hover { background: white; color: var(--plum); }.fields select { width: 100%; padding: .8rem; font: inherit; border: 2px solid var(--plum); border-radius: .5rem; }
