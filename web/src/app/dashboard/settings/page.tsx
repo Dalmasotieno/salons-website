@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
+import HoursStaff from "./HoursStaff";
 
 const db = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -93,6 +94,7 @@ export default function Settings() {
       <label>Minutes<input style={box} type="number" value={added.minutes} onChange={(e) => setAdded({ ...added, minutes: e.target.value })} /></label>
       <button style={btn} onClick={addService}>Add service</button>
 
+      <HoursStaff salonId={salon.id} />
       <h2>{salon.published ? "Your page is live" : "Your page is hidden"}</h2>
       <button style={btn} onClick={() => save(!salon.published)}>{salon.published ? "Unpublish" : "Publish"}</button>
       {salon.published && <a href={`/${salon.slug}`}>View /{salon.slug}</a>}
