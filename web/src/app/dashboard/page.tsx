@@ -92,6 +92,7 @@ export default function Dashboard() {
   return (
     <main style={{ maxWidth: 640, margin: "30px auto", padding: 16 }}>
       <h1>{salon?.name}</h1>
+      <a href="/dashboard/settings" style={{ marginRight: 12 }}>Settings</a>
       <button style={btn} onClick={load}>Refresh</button>
       <button style={btn} onClick={signOut}>Sign out</button>
       <p role="alert">{message}</p>
