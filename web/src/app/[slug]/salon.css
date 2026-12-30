@@ -1,0 +1,112 @@
+:root{--plum:#3d1340;--pink:#e8407a;--mint:#fdeaf1;--white:#fff;--ink:#22101f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.05rem/1.6 "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--white)}
+section,header,footer{padding:3rem max(1.25rem,calc((100% - 56rem)/2))}
+header{background:var(--plum);color:var(--white)}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:4rem}
+nav a{color:var(--white);margin-left:1rem}
+h1{font-size:clamp(2.6rem,9vw,5.5rem);line-height:1;max-width:12ch}
+h2{font-size:2rem;margin-bottom:1rem}
+header p{margin:1.25rem 0 2rem;max-width:34rem}
+.button{display:inline-block;background:var(--pink);color:var(--ink);font:700 1rem inherit;font-family:inherit;padding:.9rem 1.5rem;border:0;border-radius:2rem;text-decoration:none;cursor:pointer}
+label.service{display:flex;gap:.9rem;align-items:center;padding:1rem .5rem;border-bottom:1px solid #ddd;cursor:pointer}
+label.service span{flex:1}
+label.service:has(:checked){background:var(--mint)}
+input[type=checkbox]{width:1.3rem;height:1.3rem;accent-color:var(--plum)}
+.booking{background:var(--mint)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:1rem 0}
+.fields input{width:100%;padding:.8rem;font:inherit;border:2px solid var(--plum);border-radius:.5rem}
+#total{font-size:1.4rem;font-weight:700}
+#error{color:#a3003a;min-height:1.6rem}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+footer{background:var(--plum);color:var(--white)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+header {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(61, 19, 64, 0.7), rgba(61, 19, 64, 0.7)),
+    var(--hero, none) center 35% / cover no-repeat;
+  background-color: var(--plum);
+}
+
+@media (min-width: 900px) {
+  header {
+    background:
+      linear-gradient(rgba(61, 19, 64, 0.55), rgba(61, 19, 64, 0.25)),
+      var(--hero, none) right center / auto 100% no-repeat;
+    background-color: var(--plum);
+  }
+}
+
+@media (min-width: 900px) {
+  header {
+    min-height: 100vh;
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.55), transparent 25%),
+      linear-gradient(90deg, var(--plum) 52%, transparent 70%),
+      var(--hero, none) right 40% / 48% auto no-repeat;
+    background-color: var(--plum);
+  }
+  header h1 { font-size: 4.2rem; }
+  header p { max-width: 28rem; }
+}
+
+label.service img { width: 6rem; height: 6rem; object-fit: cover; border-radius: 0.75rem; }
+
+.note { margin-top: 1.5rem; padding: 1rem 1.25rem; background: var(--mint); border-left: 5px solid var(--pink); border-radius: 0.5rem; }
+
+.note .button { margin-top: 0.75rem; }
+#list { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
+#list label.service { position: relative; flex-wrap: wrap; border: 1px solid #ddd; border-radius: 1rem; padding: 0.75rem; }
+#list label.service img { width: 100%; height: 14rem; }
+#list label.service input { position: absolute; top: 1.25rem; left: 1.25rem; }
+
+.perks { background: var(--mint); text-align: center; }
+.perks ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; list-style: none; padding: 0; }
+.perks li { background: white; padding: 1rem 1.5rem; border-radius: 2rem; font-weight: 700; }
+
+.menu { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.4rem; background: rgba(34, 16, 31, 0.75); border-radius: 2rem; }
+.menu a { margin: 0; padding: 0.4rem 1rem; border-radius: 2rem; text-decoration: none; font-weight: 700; }
+.menu a:hover { background: rgba(255, 255, 255, 0.2); }
+.menu a.book { background: var(--pink); color: var(--ink); }
+.menu a.book:hover { background: white; }
+
+header .actions a.button.outline { background: transparent; color: white; border: 2px solid white; }
+header .actions a.button.outline:hover { background: white; color: var(--plum); }
+
+.contact { display: flex; flex-wrap: wrap; gap: 3rem; margin: 2rem 0; }
+.contact strong { display: block; font-size: 1.2rem; margin-bottom: 0.25rem; }
+footer .actions .button.outline:hover { background: white; color: var(--plum); }
+.copy { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.25); font-size: 0.9rem; }
+
+.logo { font: 400 2.6rem/1 "Great Vibes", cursive; }
+.logo small { display: block; margin-top: 0.35rem; font: 700 0.7rem "Bricolage Grotesque", sans-serif; letter-spacing: 0.25em; text-transform: uppercase; color: #ffb3cb; }
+.contact { display: flex; flex-wrap: wrap; gap: 3rem; margin: 2rem 0; }
+.contact strong { display: block; font-size: 1.2rem; margin-bottom: 0.25rem; }
+footer .actions .button.outline:hover { background: white; color: var(--plum); }
+.copy { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.25); font-size: 0.9rem; }
+
+/* Phones */
+@media (max-width: 600px) {
+  section, header, footer { padding: 2rem 1rem; }
+  nav { justify-content: center; text-align: center; margin-bottom: 2rem; }
+  .menu { justify-content: center; }
+  .menu a { padding: 0.4rem 0.7rem; font-size: 0.95rem; }
+  h1 { font-size: 2.6rem; }
+  h2 { font-size: 1.6rem; }
+  .actions .button, #send { width: 100%; text-align: center; }
+  .perks li { width: 100%; }
+  #list { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+  #list label.service { padding: 0.5rem; gap: 0.4rem; align-content: start; }
+  #list label.service img { height: 9rem; }
+  #list label.service span { flex-basis: 100%; }
+  .contact { gap: 1rem; }
+}
+
+.button { font-size: 1rem; font-weight: 700; }
+.perks li span, .perks li strong { display: block; }
+
+.actions a.button.outline { background: transparent; color: white; border: 2px solid white; }
+.actions a.button.outline:hover { background: white; color: var(--plum); }
