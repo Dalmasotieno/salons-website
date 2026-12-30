@@ -104,3 +104,9 @@ footer .actions .button.outline:hover { background: white; color: var(--plum); }
   #list label.service span { flex-basis: 100%; }
   .contact { gap: 1rem; }
 }
+
+.button { font-size: 1rem; font-weight: 700; }
+.perks li span, .perks li strong { display: block; }
+
+.actions a.button.outline { background: transparent; color: white; border: 2px solid white; }
+.actions a.button.outline:hover { background: white; color: var(--plum); }

@@ -1,5 +1,5 @@
 const PHONE = "254743826266";
-const BOOKING_URL = "https://script.google.com/macros/s/AKfycbyRuLd829U5VPvxWKJNYGmMIiyJ_lAg1m42ov9TFULCkQiyqJCziofhn-FNzu17niiq4w/exec";
+const BOOKING_URL = "";
 
 const SERVICES = [
   ["Knotless braids", 2500, "knotless.jpg"],
