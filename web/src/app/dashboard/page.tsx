@@ -46,6 +46,7 @@ export default function Dashboard() {
       .from("bookings")
       .select("id,customer_name,customer_phone,starts_at,status,staff(name),booking_services(name,price)")
       .eq("salon_id", mine.id)
+      .neq("status", "cancelled")
       .gte("ends_at", new Date().toISOString())
       .order("starts_at");
     if (failed) return setMessage(failed.message);

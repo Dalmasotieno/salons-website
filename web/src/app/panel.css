@@ -1,0 +1,11 @@
+.panel { min-height: 100vh; background: #fdeaf1; color: #22101f; font-family: system-ui, sans-serif; overflow-x: hidden; }
+.panel * { box-sizing: border-box; }
+.panel main { max-width: 640px; }
+.panel h1 { color: #3d1340; font-size: 1.7rem; line-height: 1.2; }
+.panel h2 { color: #3d1340; font-size: 1.25rem; margin-top: 28px; }
+.panel input:not([type="checkbox"]) { max-width: 100%; background: #fff; color: #22101f; border: 2px solid #d9c3da; border-radius: 10px; }
+.panel input[type="checkbox"] { width: 18px; height: 18px; accent-color: #3d1340; }
+.panel button { min-height: 44px; margin-bottom: 6px; background: #3d1340; color: #fff; border: 0; border-radius: 22px; font-weight: 700; cursor: pointer; }
+.panel button:disabled { opacity: 0.5; }
+.panel a { color: #3d1340; font-weight: 700; }
+.panel main > div { background: #fff; border-color: #eed3e0 !important; box-shadow: 0 2px 8px rgba(61, 19, 64, 0.08); }
