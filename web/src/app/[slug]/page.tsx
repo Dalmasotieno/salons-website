@@ -34,6 +34,15 @@ async function Salon({ params }: Props) {
 
   const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const perks: Perk[] = salon.perks ?? [];
+  const extras = salon.extras ?? {};
+  const groups: { from: number; to: number; time: string }[] = [];
+  for (const h of hours ?? []) {
+    const time = h.opens.slice(0, 5) + " to " + h.closes.slice(0, 5);
+    const last = groups[groups.length - 1];
+    if (last && last.time === time && last.to === h.weekday - 1) last.to = h.weekday;
+    else groups.push({ from: h.weekday, to: h.weekday, time });
+  }
+  const openText = groups.map((g) => days[g.from] + (g.to > g.from ? " to " + days[g.to] : "") + ", " + g.time).join("; ");
   const whatsapp = `https://wa.me/${(salon.whatsapp ?? "").replace(/\D/g, "")}`;
   const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(salon.address ?? salon.name)}`;
   const theme = {
@@ -52,7 +61,7 @@ async function Salon({ params }: Props) {
 
       <header>
         <nav>
-          <strong className="logo">{salon.name}</strong>
+          <strong className="logo">{extras.logo_top ?? salon.name}{extras.logo_sub && <small>{extras.logo_sub}</small>}</strong>
           <div className="menu">
             <a href="#services">Styles &amp; prices</a>
             <a href="#visit">Find us</a>
@@ -64,13 +73,14 @@ async function Salon({ params }: Props) {
           <a className="button" href="#services">Choose a service</a>{" "}
           <a className="button outline" href={whatsapp}>Chat on WhatsApp</a>
         </div>
-        <p className="info">{salon.address}</p>
+        <p className="info">{openText && <>Open {openText}<br /></>}{salon.address}</p>
       </header>
 
       <main>
         {perks.length > 0 && (
           <section className="perks">
             <h2>Sit back, sip and stay connected</h2>
+            {extras.perks_intro && <p>{extras.perks_intro}</p>}
             <ul>
               {perks.map((p) => (
                 <li key={p.title}>
@@ -80,6 +90,7 @@ async function Salon({ params }: Props) {
                 </li>
               ))}
             </ul>
+            <a className="button" href="#book">Book your seat</a>
           </section>
         )}
 
@@ -94,12 +105,18 @@ async function Salon({ params }: Props) {
               </label>
             ))}
           </div>
+          {extras.style_note && (
+            <p className="note"><strong>Don&apos;t see your style? We&apos;ve got you.</strong> {extras.style_note}<br />
+              <a className="button" href={whatsapp}>Chat with us on WhatsApp</a>
+            </p>
+          )}
         </section>
         <Booking slug={slug} whatsapp={salon.whatsapp} services={services ?? []} staff={(await db.from("staff").select("id,name").eq("salon_id", salon.id).order("name")).data ?? []} />
       </main>
 
       <footer id="visit">
         <h2>Your next great look is waiting</h2>
+        {extras.footer_line && <p>{extras.footer_line}</p>}
         <div className="contact">
           <p><strong>📍 Find us</strong>{salon.address}</p>
           <div>
