@@ -69,6 +69,7 @@ async function Salon({ params }: Props) {
           </div>
         </nav>
         <h1>{salon.tagline}</h1>
+        {extras.intro && <p>{extras.intro}</p>}
         <div className="actions">
           <a className="button" href="#services">Choose a service</a>{" "}
           <a className="button outline" href={whatsapp}>Chat on WhatsApp</a>
