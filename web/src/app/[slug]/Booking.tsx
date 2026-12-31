@@ -11,7 +11,7 @@ const db = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
 );
 
-export default function Booking({ slug, services, staff }: { slug: string; services: Service[]; staff: Staff[] }) {
+export default function Booking({ slug, services, staff, whatsapp }: { slug: string; services: Service[]; staff: Staff[]; whatsapp: string | null }) {
   const [chosen, setChosen] = useState<string[]>([]);
   const [stylist, setStylist] = useState("");
   const [day, setDay] = useState("");
@@ -101,7 +101,7 @@ export default function Booking({ slug, services, staff }: { slug: string; servi
         <label>Phone number<input type="tel" placeholder="07XX XXX XXX" value={phone} onChange={(e) => setPhone(e.target.value)} /></label>
       </div>
 
-      <p id="error" role="alert">{message}</p>
+      <p id="error" role="alert">{message} {whatsapp && message.startsWith("✅") && <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hello, I am ${name}. I have just sent a booking request. Please confirm it.`)}`}>Tell us on WhatsApp</a>}</p>
       <button className="button" id="send" disabled={busy} onClick={book}>Book my space</button>
       <p>We only use your number for your booking.</p>
     </section>

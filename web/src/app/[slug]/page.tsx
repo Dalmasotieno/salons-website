@@ -95,7 +95,7 @@ async function Salon({ params }: Props) {
             ))}
           </div>
         </section>
-        <Booking slug={slug} services={services ?? []} staff={(await db.from("staff").select("id,name").eq("salon_id", salon.id).order("name")).data ?? []} />
+        <Booking slug={slug} whatsapp={salon.whatsapp} services={services ?? []} staff={(await db.from("staff").select("id,name").eq("salon_id", salon.id).order("name")).data ?? []} />
       </main>
 
       <footer id="visit">
