@@ -112,3 +112,4 @@ footer .actions .button.outline:hover { background: white; color: var(--plum); }
 .actions a.button.outline:hover { background: white; color: var(--plum); }.fields select { width: 100%; padding: .8rem; font: inherit; border: 2px solid var(--plum); border-radius: .5rem; }
 header .actions { margin-top: 2rem; }
 @media (max-width: 600px) { .logo { font-size: 2.2rem; } .menu { flex-wrap: nowrap; gap: .25rem; } .menu a { font-size: .85rem; padding: .5rem .6rem; white-space: nowrap; } header .actions { display: flex; flex-direction: column; gap: .75rem; } }
+@media (max-width: 600px) { footer .actions { display: flex; flex-direction: column; gap: .75rem; } }
