@@ -1,10 +1,18 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 
 type Service = { id: string; name: string; price: number };
 type Staff = { id: string; name: string };
+type Turnstile = {
+  render: (el: HTMLElement, options: Record<string, unknown>) => string;
+  reset: (id: string) => void;
+  remove: (id: string) => void;
+};
+declare global {
+  interface Window { turnstile?: Turnstile }
+}
 
 const db = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -21,7 +29,37 @@ export default function Booking({ slug, services, staff, whatsapp }: { slug: str
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [token, setToken] = useState("");
   const latest = useRef(0);
+  const box = useRef<HTMLDivElement>(null);
+  const widget = useRef<string | null>(null);
+
+  useEffect(() => {
+    function draw() {
+      if (widget.current !== null || !box.current || !window.turnstile) return;
+      widget.current = window.turnstile.render(box.current, {
+        sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+        size: "flexible",
+        callback: (value: string) => setToken(value),
+        "expired-callback": () => setToken(""),
+        "error-callback": () => setToken(""),
+      });
+    }
+    let script = document.getElementById("turnstile-script") as HTMLScriptElement | null;
+    if (!script) {
+      script = document.createElement("script");
+      script.id = "turnstile-script";
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      document.head.appendChild(script);
+    }
+    script.addEventListener("load", draw);
+    draw();
+    return () => {
+      script.removeEventListener("load", draw);
+      if (widget.current !== null) window.turnstile?.remove(widget.current);
+      widget.current = null;
+    };
+  }, []);
 
   const total = services.filter((s) => chosen.includes(s.id)).reduce((sum, s) => sum + s.price, 0);
 
@@ -44,16 +82,28 @@ export default function Booking({ slug, services, staff, whatsapp }: { slug: str
 
   async function book() {
     if (!chosen.length || !day || !time) return setMessage("Choose a service, date and time.");
+    if (!token) return setMessage("Please wait for the security check to finish.");
     setBusy(true);
-    const { error } = await db.rpc("book_slot", {
-      p_slug: slug, p_day: day, p_time: time, p_services: chosen,
-      p_name: name, p_phone: phone, p_staff: stylist || null,
-    });
+    try {
+      const response = await fetch("/api/book", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug, day, time, services: chosen, name, phone, staff: stylist, token }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        setMessage(result.error);
+      } else {
+        setTimes([]);
+        setTime("");
+        setMessage(`✅ Request received for ${day} at ${time}. The salon will confirm it.`);
+      }
+    } catch {
+      setMessage("We could not confirm your booking. Please message the salon on WhatsApp.");
+    }
     setBusy(false);
-    if (error) return setMessage(error.message);
-    setTimes([]);
-    setTime("");
-    setMessage(`✅ Request received for ${day} at ${time}. The salon will confirm it.`);
+    setToken("");
+    if (widget.current !== null) window.turnstile?.reset(widget.current);
   }
 
   return (
@@ -101,6 +151,7 @@ export default function Booking({ slug, services, staff, whatsapp }: { slug: str
         <label>Phone number<input type="tel" placeholder="07XX XXX XXX" value={phone} onChange={(e) => setPhone(e.target.value)} /></label>
       </div>
 
+      <div ref={box} />
       <p id="error" role="alert">{message} {whatsapp && message.startsWith("✅") && <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hello, I am ${name}. I have just sent a booking request. Please confirm it.`)}`}>Tell us on WhatsApp</a>}</p>
       <button className="button" id="send" disabled={busy} onClick={book}>Book my space</button>
       <p>We only use your details for your booking. <a href="/privacy">Privacy notice</a></p>
