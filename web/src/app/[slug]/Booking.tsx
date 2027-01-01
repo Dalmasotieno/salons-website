@@ -103,7 +103,7 @@ export default function Booking({ slug, services, staff, whatsapp }: { slug: str
 
       <p id="error" role="alert">{message} {whatsapp && message.startsWith("✅") && <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hello, I am ${name}. I have just sent a booking request. Please confirm it.`)}`}>Tell us on WhatsApp</a>}</p>
       <button className="button" id="send" disabled={busy} onClick={book}>Book my space</button>
-      <p>We only use your number for your booking.</p>
+      <p>We only use your details for your booking. <a href="/privacy">Privacy notice</a></p>
     </section>
   );
 }
